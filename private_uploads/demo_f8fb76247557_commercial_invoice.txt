@@ -1,0 +1,7 @@
+DEMO COMMERCIAL INVOICE (SAMPLE DATA)
+Shipment: EXP-2026-104
+Exporter: Aarav Textiles Pvt Ltd
+Buyer: Nordic Apparel GmbH
+Goods: Organic Cotton Apparel (40 cartons + 12 pallets)
+Weight: 4,850 kg
+Incoterm: FOB Nhava Sheva

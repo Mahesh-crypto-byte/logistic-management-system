@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XportPRO Connect — Logistics Partner Connectivity &amp; Collaboration</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="demo-banner" role="region" aria-label="Demo environment notice">
+    <span class="demo-pill">DEMO MODE</span>
+    <span>
+      Using clearly labeled sample data. External carrier tracking, live ERP APIs, email/SMS delivery, and real-world provider verification are not connected.
+    </span>
+  </div>
+
+  <!-- Sign-in View -->
+  <div id="auth-screen" class="auth-screen" hidden>
+    <div class="auth-container">
+      <div class="auth-brand">
+        <div class="brand-mark brand-mark-lg" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+            <path d="m3.3 7 8.7 5 8.7-5"/>
+            <path d="M12 22V12"/>
+          </svg>
+        </div>
+        <div>
+          <h1>XportPRO Connect</h1>
+          <p class="muted">Unified MSME Export &amp; Logistics Partner Collaboration Workspace</p>
+        </div>
+      </div>
+
+      <div class="auth-grid">
+        <section class="card card-elevated" aria-labelledby="demo-accounts-heading">
+          <div class="section-kicker">1-Click Role Access</div>
+          <h2 id="demo-accounts-heading">Quick Demo Accounts</h2>
+          <p class="muted small">
+            Sign in with a real server session to test exporter workflows, partner quoting, and shipment-scoped access control.
+          </p>
+          <div id="demo-accounts-list" class="demo-account-list" aria-live="polite"></div>
+        </section>
+
+        <section class="card card-elevated" aria-labelledby="manual-login-heading">
+          <div class="section-kicker">Credentials</div>
+          <h2 id="manual-login-heading">Sign In with Email</h2>
+          <form id="login-form" class="stack-form" novalidate>
+            <div class="field">
+              <label for="login-email">Work Email</label>
+              <input id="login-email" name="email" type="email" autocomplete="username" placeholder="exporter@aaravtextiles.demo" required />
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="demo1234" required />
+            </div>
+            <p class="muted small">Demo password for all sample accounts: <code>demo1234</code></p>
+            <div id="login-error" class="alert alert-error" role="alert" hidden></div>
+            <button type="submit" class="btn btn-primary btn-full" id="login-submit-btn">Sign In</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authenticated Application Shell -->
+  <div id="app-shell" class="app-shell" hidden>
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="mobile-nav-toggle" class="icon-btn mobile-only" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+        </button>
+        <a href="#overview" class="brand-link" data-nav="overview">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+              <path d="m3.3 7 8.7 5 8.7-5"/>
+              <path d="M12 22V12"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>XportPRO Connect</strong>
+            <small>Trade Logistics Collaboration</small>
+          </span>
+        </a>
+      </div>
+
+      <div class="topbar-right">
+        <div class="role-chip" id="current-role-chip" aria-live="polite"></div>
+
+        <div class="switcher-wrap">
+          <label for="quick-role-select" class="sr-only">Switch Demo Account</label>
+          <select id="quick-role-select" class="select-compact" aria-label="Switch Demo Account">
+            <option value="">Switch demo user…</option>
+          </select>
+        </div>
+
+        <button id="notif-toggle-btn" class="btn btn-ghost notif-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="notif-drawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+          </svg>
+          <span>Alerts</span>
+          <span id="notif-badge" class="badge-count" hidden>0</span>
+        </button>
+
+        <button id="logout-btn" class="btn btn-outline btn-sm" type="button">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="workspace-frame">
+      <nav id="sidebar-nav" class="sidebar" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li>
+            <button type="button" class="nav-item active" data-nav="overview">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+              <span>Overview</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-nav="directory">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span>Partner Directory</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-nav="shipments">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              <span>Shipments &amp; Workspaces</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-nav="requests">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+              <span>Service Requests</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-nav="connectivity">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+              <span>Connectivity &amp; Imports</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="sidebar-card">
+          <h3>Active Session</h3>
+          <p id="sidebar-user-name" class="strong-text"></p>
+          <p id="sidebar-user-org" class="muted small"></p>
+          <p id="sidebar-user-role" class="small sidebar-role-pill"></p>
+        </div>
+      </nav>
+
+      <main id="main-content" class="main-content" tabindex="-1">
+        <div id="global-toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+        <section id="view-overview" class="view-section" hidden></section>
+        <section id="view-directory" class="view-section" hidden></section>
+        <section id="view-shipments" class="view-section" hidden></section>
+        <section id="view-shipment-detail" class="view-section" hidden></section>
+        <section id="view-requests" class="view-section" hidden></section>
+        <section id="view-connectivity" class="view-section" hidden></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Notifications Drawer -->
+  <aside id="notif-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="notif-drawer-title" hidden>
+    <div class="drawer-header">
+      <div>
+        <h2 id="notif-drawer-title">In-App Notifications</h2>
+        <p class="muted small">Delivered inside XportPRO only (email/SMS not connected in demo)</p>
+      </div>
+      <div class="row-actions">
+        <button id="mark-all-read-btn" type="button" class="btn btn-outline btn-sm">Mark all read</button>
+        <button id="notif-close-btn" type="button" class="icon-btn" aria-label="Close notifications">✕</button>
+      </div>
+    </div>
+    <div id="notif-list" class="drawer-body"></div>
+  </aside>
+
+  <!-- Generic Accessible Modal -->
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div id="modal-dialog" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title">Dialog</h2>
+        <button id="modal-close-btn" type="button" class="icon-btn" aria-label="Close dialog">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
